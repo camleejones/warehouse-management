@@ -13,55 +13,82 @@ struct Product{
     int reorderLevel;
 };
 
-int main(){
-    // inventory stores products
-    vector<Product> inventory;
+//allow user to dynamically add products to inventory
+void addProduct(vector<Product>& inventory){
+    Product newProduct;
 
-    //creates an actual product
-    Product laptop;
+    cout << "- - - ADD NEW PRODUCT - - -" << endl;
 
-    // "." accesses a member of Product
-    laptop.id = 101;
-    laptop.name = "Laptop";
-    laptop.quantity = 15;
-    laptop.price = 12000.00;
-    laptop.reorderLevel = 5;
+    cout << "Enter product ID: " << endl;
+    cin >> newProduct.id;
 
-    //add product to inventory
-    inventory.push_back(laptop); // inventory[0]
+    cout << "Enter product name: " << endl;
+    cin.ignore();
+    getline(cin, newProduct.name);
 
-    //
-    Product keyboard;
+    cout << "Enter quantity: " << endl;
+    cin >> newProduct.quantity;
 
-    keyboard.id = 102;
-    keyboard.name = "Keyboard";
-    keyboard.quantity = 40;
-    keyboard.price = 450.00;
-    keyboard.reorderLevel = 10;
+    cout << "Enter unit price: " << endl;
+    cin >> newProduct.price;
 
-    inventory.push_back(keyboard); // inventory[1]
+    cout << "Enter reorder level: " << endl;
+    cin >> newProduct.reorderLevel;
 
-    //
-    Product mouse;
+    inventory.push_back(newProduct);
 
-    mouse.id = 103;
-    mouse.name = "Mouse";
-    mouse.quantity = 8;
-    mouse.price = 250.00;
-    mouse.reorderLevel = 5;
+    cout << "Product added successfully!" << endl;
+}
 
-    inventory.push_back(mouse); // inventory[2]
 
-    //display inventory
-    cout << "WAREHOUSE INVENTORY" << endl;
-    cout << "_ _ _ _ _ _ _ _ _ _ " << endl;
+void displayInventory(const vector<Product>& inventory){
+    cout << "- - - WAREHOUSE INVENTORY - - -" << endl;
 
-    for(int i = 0; i < inventory.size(); i++){
+    if(inventory.empty()){
+        cout << "No products available" << endl;
+        return;
+    }
+
+    for (int i = 0; i < inventory.size(); i++){
         cout << "Product ID: " << inventory[i].id << endl;
         cout << "Name: " << inventory[i].name << endl;
         cout << "Quantity: " << inventory[i].quantity << endl;
         cout << "Price: R" << inventory[i].price<< endl;
     }
-    
+}
+
+
+int main(){
+//menu
+    vector<Product> inventory;
+
+    int choice;
+
+    do{
+        cout << "1. Add Product" << endl;
+        cout << "2. View Inventory" << endl;
+        cout << "3. Exit" << endl;
+
+        cout << "Enter your choice: " << endl;
+        cin >> choice;
+
+        switch (choice){
+            case 1:
+                addProduct(inventory);
+                break;
+
+            case 2:
+                displayInventory(inventory);
+                break;
+
+            case 3:
+                cout << "Exiting system ..." << endl;
+                break;
+
+            default:
+            cout << "Invalid choice." << endl;
+        }
+    } while(choice != 3);
+
     return 0;
 }
