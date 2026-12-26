@@ -13,6 +13,19 @@ struct Product{
     int reorderLevel;
 };
 
+//check if product alraedy exists in inventory
+bool productExists(const vector<Product>& inventory, int id){
+    for(int i = 0; i < inventory.size(); i++){ //linear search
+        if(inventory[i].id == id){
+            return true;
+        }
+    }
+
+    return false;
+}
+
+
+
 //allow user to dynamically add products to inventory
 void addProduct(vector<Product>& inventory){
     Product newProduct;
@@ -21,6 +34,11 @@ void addProduct(vector<Product>& inventory){
 
     cout << "Enter product ID: " << endl;
     cin >> newProduct.id;
+
+    if(productExists(inventory, newProduct.id)){
+        cout << "Error: Product ID already exists." << endl;
+        return;
+    }
 
     cout << "Enter product name: " << endl;
     cin.ignore();
@@ -34,6 +52,11 @@ void addProduct(vector<Product>& inventory){
 
     cout << "Enter reorder level: " << endl;
     cin >> newProduct.reorderLevel;
+
+    if(newProduct.quantity < 0 || newProduct.price < 0 || newProduct.reorderLevel < 0){
+        cout << "Error: Values cannot be negative." << endl;
+        return;
+    }
 
     inventory.push_back(newProduct);
 
