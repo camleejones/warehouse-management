@@ -13,7 +13,8 @@ int main(){
         cout << "2 View Inventory" << endl;
         cout << "3 Search Product" << endl;
         cout << "4 Update Product" << endl;
-        cout << "5 Exit" << endl;
+        cout << "5 Delete Product" << endl;
+        cout << "6 Exit" << endl;
 
         cout << "Enter your choice: " << endl;
         cin >> choice;
@@ -36,13 +37,17 @@ int main(){
                 break;
             
             case 5:
+                deleteProduct(inventory);
+                break;
+
+            case 6:
                 cout << "Exiting system ..." << endl;
                 break;
 
             default:
             cout << "Invalid choice." << endl;
         }
-    } while(choice != 5);
+    } while(choice != 6);
 
     return 0;
 }
